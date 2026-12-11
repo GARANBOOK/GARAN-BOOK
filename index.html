@@ -8,13 +8,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
+    @font-face {
+      font-family: 'RudawCustom';
+      src: url('https://www.kurdfonts.com/dl/tmp/5977753/rudawbold.ttf') format('truetype');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --bg-outer: #0b0d10;
       --cream-bg: #f6efe0;
-      --cream-soft: #ebe1cc;
-      --black-frame: #0d1015;
+      --cream-soft: #e9dec8;
+      --thin-black: #0d1015;
       --text-white: #ffffff;
-      --text-cream: #f6efe0;
       --text-dark: #12151b;
       --font-size: 1.14rem;
     }
@@ -22,10 +29,9 @@
     body.alt-theme {
       --bg-outer: #f6efe0;
       --cream-bg: #0f1217;
-      --cream-soft: #1b2029;
-      --black-frame: #f6efe0;
+      --cream-soft: #1d232e;
+      --thin-black: #f6efe0;
       --text-white: #ffffff;
-      --text-cream: #12151b;
       --text-dark: #ffffff;
     }
 
@@ -33,7 +39,7 @@
 
     body {
       margin: 0;
-      font-family: 'NRT', 'NRT Reg', 'NRT Bd', 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+      font-family: 'RudawCustom', 'NRT', 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
       background: linear-gradient(180deg, #0b0d10 0%, #141820 55%, #f6efe0 100%);
       background-attachment: fixed;
       color: var(--text-white);
@@ -42,12 +48,12 @@
     }
 
     button, input, textarea {
-      font-family: 'NRT', 'NRT Reg', 'NRT Bd', 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+      font-family: 'RudawCustom', 'NRT', 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
     }
 
     .topbar {
       background: rgba(11, 13, 16, 0.95);
-      border-bottom: 2px solid var(--cream-bg);
+      border-bottom: 1px solid var(--cream-bg);
       padding: 12px 18px;
       display: flex;
       flex-wrap: wrap;
@@ -57,7 +63,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
     }
 
     .brand {
@@ -76,7 +82,7 @@
     .tool-btn {
       background: var(--cream-bg);
       color: #0d1015;
-      border: 1px solid var(--cream-soft);
+      border: 1px solid var(--thin-black);
       padding: 6px 12px;
       border-radius: 7px;
       cursor: pointer;
@@ -98,22 +104,21 @@
       align-items: start;
     }
 
-    /* پێڕست بە تێکەڵەی ڕەش و شیری */
     .toc-box {
       background: var(--cream-bg);
       color: var(--text-dark);
-      border: 3px solid var(--black-frame);
+      border: 1px solid var(--thin-black);
       border-radius: 12px;
       padding: 16px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
     }
 
     .toc-box h2 {
       margin: 0 0 12px;
       font-size: 1.08rem;
       font-weight: 700;
-      color: var(--black-frame);
-      border-bottom: 2px solid var(--black-frame);
+      color: var(--text-dark);
+      border-bottom: 1px solid var(--thin-black);
       padding-bottom: 8px;
     }
 
@@ -122,11 +127,11 @@
       width: 100%;
       text-align: right;
       background: transparent;
-      border: none;
+      border: 1px solid transparent;
       padding: 9px 11px;
       margin-bottom: 6px;
       border-radius: 8px;
-      color: var(--black-frame);
+      color: var(--text-dark);
       cursor: pointer;
       font-size: 0.98rem;
       line-height: 1.7;
@@ -134,27 +139,26 @@
 
     .toc-item.active,
     .toc-item:hover {
-      background: var(--black-frame);
+      background: var(--thin-black);
       color: var(--text-white);
+      border-color: var(--thin-black);
       font-weight: 700;
     }
 
-    /* چوارچێوەی ڕەش بۆ لاپەڕەی کتێب */
     .book-frame {
-      background: var(--black-frame);
-      padding: 14px;
+      background: var(--cream-soft);
+      padding: 8px;
       border-radius: 8px 16px 16px 8px;
-      border: 2px solid var(--cream-bg);
+      border: 1px solid var(--thin-black);
       box-shadow:
-        -6px 0 0 var(--cream-bg),
-        0 14px 34px rgba(0, 0, 0, 0.7);
+        -3px 0 0 var(--thin-black),
+        0 12px 28px rgba(0, 0, 0, 0.55);
     }
 
-    /* پشت نووسینەکان بە ڕەنگی شیری */
     .book-page {
       background: var(--cream-bg);
       color: var(--text-white);
-      border: 1px solid rgba(13, 16, 21, 0.25);
+      border: 1px solid var(--thin-black);
       border-radius: 6px 12px 12px 6px;
       padding: 36px 40px 28px;
       min-height: 520px;
@@ -164,8 +168,9 @@
     }
 
     .page-header {
-      background: var(--black-frame);
+      background: #0d1015;
       color: var(--cream-bg);
+      border: 1px solid var(--thin-black);
       border-radius: 8px;
       padding: 10px 16px;
       margin-bottom: 22px;
@@ -176,13 +181,12 @@
       font-size: 0.9rem;
     }
 
-    /* نووسینەکان سپی لەسەر پشتی شیری */
     .chapter-title {
       margin: 0 0 20px;
       font-size: 1.55rem;
       font-weight: 700;
       color: #ffffff;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65), 0 0 1px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7), 0 0 1px rgba(0, 0, 0, 0.9);
       line-height: 1.6;
     }
 
@@ -195,13 +199,13 @@
       margin: 0 0 18px;
       text-align: justify;
       color: #ffffff;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 1px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65), 0 0 1px rgba(0, 0, 0, 0.85);
     }
 
     .page-footer {
       margin-top: 32px;
       padding-top: 16px;
-      border-top: 2px solid var(--black-frame);
+      border-top: 1px solid var(--thin-black);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -209,8 +213,9 @@
     }
 
     .page-num {
-      background: var(--black-frame);
+      background: #0d1015;
       color: #ffffff;
+      border: 1px solid var(--thin-black);
       padding: 5px 12px;
       border-radius: 7px;
       font-size: 0.9rem;
@@ -218,9 +223,9 @@
     }
 
     .page-btn {
-      background: var(--black-frame);
+      background: #0d1015;
       color: #ffffff;
-      border: 1px solid var(--cream-soft);
+      border: 1px solid var(--thin-black);
       padding: 9px 18px;
       border-radius: 8px;
       cursor: pointer;
@@ -242,7 +247,7 @@
         grid-template-columns: 1fr;
       }
       .book-frame {
-        padding: 9px;
+        padding: 6px;
         border-radius: 12px;
       }
       .book-page {
@@ -277,95 +282,4 @@
             <span id="running-title"></span>
           </div>
           <h2 class="chapter-title" id="chapter-title"></h2>
-          <div class="chapter-body" id="chapter-body"></div>
-        </div>
-
-        <div class="page-footer">
-          <button class="page-btn" id="prev-btn">لاپەڕەی پێشوو</button>
-          <span class="page-num" id="page-num"></span>
-          <button class="page-btn" id="next-btn">لاپەڕەی دواتر</button>
-        </div>
-      </article>
-    </div>
-  </div>
-
-  <script>
-    const chapters = [
-      {
-        title: "پێشەکی",
-        content: "<p>کتێبێک لە ناو خەیاڵی واقعییدا بۆ دۆزینەوەی کەسایەتی ونبووی خۆمان لە ناو ئەم گێژاو پەلکێشاوەی عەشقی سەردەمیانه ڕزگار بکەین.</p>"
-      },
-      {
-        title: "لاپەڕەی ١: دەستپێک",
-        content: "<p>لێرەدا دەتوانیت دەقی یەکەم لاپەڕەی کتێبەکەت بنووسیت و بە ئارەزووی خۆت چەند پەرەگرافێکی تر زیاد بکەیت.</p><p>هەر پەرەگرافێک لە ناو تاگی &lt;p&gt; و &lt;/p&gt;دا بنووسە تا بە شێوەی لاپەڕەی ڕێکخراو دەربکەوێت.</p>"
-      },
-      {
-        title: "لاپەڕەی ٢: گەڕان",
-        content: "<p>ناوەڕۆکی لاپەڕەی دواتر لێرە بنووسە و بە هەمان شێوە لاپەڕەکانی تر بۆ لیستەکە زیاد بکە.</p>"
-      }
-    ];
-
-    let currentIndex = 0;
-    let fontSizeRem = 1.14;
-
-    const tocEl = document.getElementById("toc");
-    const runningTitleEl = document.getElementById("running-title");
-    const titleEl = document.getElementById("chapter-title");
-    const bodyEl = document.getElementById("chapter-body");
-    const pageNumEl = document.getElementById("page-num");
-    const prevBtn = document.getElementById("prev-btn");
-    const nextBtn = document.getElementById("next-btn");
-    const themeBtn = document.getElementById("theme-toggle");
-
-    function renderPage(index) {
-      currentIndex = index;
-      const page = chapters[index];
-
-      runningTitleEl.textContent = page.title;
-      titleEl.textContent = page.title;
-      bodyEl.innerHTML = page.content;
-      pageNumEl.textContent = `لاپەڕە ${index + 1} لە ${chapters.length}`;
-
-      document.querySelectorAll(".toc-item").forEach((btn, i) => {
-        btn.classList.toggle("active", i === index);
-      });
-
-      prevBtn.disabled = index === 0;
-      nextBtn.disabled = index === chapters.length - 1;
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    chapters.forEach((page, i) => {
-      const btn = document.createElement("button");
-      btn.className = "toc-item";
-      btn.textContent = `${i + 1}. ${page.title}`;
-      btn.onclick = () => renderPage(i);
-      tocEl.appendChild(btn);
-    });
-
-    prevBtn.onclick = () => {
-      if (currentIndex > 0) renderPage(currentIndex - 1);
-    };
-
-    nextBtn.onclick = () => {
-      if (currentIndex < chapters.length - 1) renderPage(currentIndex + 1);
-    };
-
-    document.getElementById("font-inc").onclick = () => {
-      fontSizeRem = Math.min(1.65, +(fontSizeRem + 0.08).toFixed(2));
-      document.documentElement.style.setProperty("--font-size", `${fontSizeRem}rem`);
-    };
-
-    document.getElementById("font-dec").onclick = () => {
-      fontSizeRem = Math.max(0.9, +(fontSizeRem - 0.08).toFixed(2));
-      document.documentElement.style.setProperty("--font-size", `${fontSizeRem}rem`);
-    };
-
-    themeBtn.onclick = () => {
-      document.body.classList.toggle("alt-theme");
-    };
-
-    renderPage(0);
-  </script>
-</body>
-</html>
+          <div class="chapter-body" id="chapter-body
