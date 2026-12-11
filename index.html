@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>کتێبی گاران — GARAN-BOOK</title>
+  <titleکتێبی گـــەڕان — GARAN-BOOK</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -116,4 +116,67 @@
       <div id="chapter-body"></div>
 
       <div class="controls">
-        <button
+        <button class="nav-btn" id="prev-btn">بەشی پێشوو</button>
+        <button class="nav-btn" id="next-btn">بەشی دواتر</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const chapters = [
+      {
+        title: "پێشەکی",
+        content: "<p>کتێبێک لە ناو خەیاڵی واقعییدا بۆ دۆزینەوەی کەسایەتی ونبووی خۆمان لە ناو ئەم گێژاو پەلکێشاوەی عەشقی سەردەمیانه ڕزگار بکەین.</p>"
+      },
+      {
+        title: "بەشی یەکەم: دەستپێک",
+        content: "<p>لێرەدا دەتوانیت دەقی بەشی یەکەمی کتێبەکەت بنووسیت و بە ئارەزووی خۆت چەند پەرەگرافێکی تر زیاد بکەیت.</p>"
+      },
+      {
+        title: "بەشی دووەم: گەڕان",
+        content: "<p>ناوەڕۆکی بەشی دووەم لێرە بنووسە و بە هەمان شێوە بەشەکانی داهاتوو بۆ لیستەکە زیاد بکە.</p>"
+      }
+    ];
+
+    let currentIndex = 0;
+    const tocEl = document.getElementById("toc");
+    const titleEl = document.getElementById("chapter-title");
+    const bodyEl = document.getElementById("chapter-body");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+
+    function renderChapter(index) {
+      currentIndex = index;
+      const ch = chapters[index];
+      titleEl.textContent = ch.title;
+      bodyEl.innerHTML = ch.content;
+
+      document.querySelectorAll(".toc-btn").forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
+      });
+
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === chapters.length - 1;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    chapters.forEach((ch, i) => {
+      const btn = document.createElement("button");
+      btn.className = "toc-btn";
+      btn.textContent = ch.title;
+      btn.onclick = () => renderChapter(i);
+      tocEl.appendChild(btn);
+    });
+
+    prevBtn.onclick = () => {
+      if (currentIndex > 0) renderChapter(currentIndex - 1);
+    };
+
+    nextBtn.onclick = () => {
+      if (currentIndex < chapters.length - 1) renderChapter(currentIndex + 1);
+    };
+
+    renderChapter(0);
+  </script>
+</body>
+</html>
