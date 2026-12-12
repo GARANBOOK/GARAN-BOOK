@@ -4,14 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>کتێبی گاران — GARAN-BOOK</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     @font-face {
-      font-family: 'RudawBookFont';
-      src: url('https://www.kurdfonts.com/dl/tmp/5977753/rudawbold.ttf') format('truetype');
-      font-weight: 100 900;
+      font-family: 'RudawBoldLocal';
+      src: url('./rudawbold.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'RudawBoldLocal';
+      src: url('./rudawbold.ttf') format('truetype');
+      font-weight: bold;
       font-style: normal;
       font-display: swap;
     }
@@ -35,6 +40,7 @@
 
     *, *::before, *::after {
       box-sizing: border-box;
+      font-family: 'RudawBoldLocal', sans-serif !important;
     }
 
     body {
@@ -42,12 +48,8 @@
       min-height: 100vh;
       line-height: 2.05;
       color: var(--text-white);
-      font-family: 'RudawBookFont', 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+      font-family: 'RudawBoldLocal', sans-serif !important;
       background: linear-gradient(180deg, #0b0d10 0%, #151922 55%, #f6efe0 100%) fixed;
-    }
-
-    button {
-      font-family: 'RudawBookFont', 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
     }
 
     .topbar {
