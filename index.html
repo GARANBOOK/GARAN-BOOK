@@ -9,20 +9,22 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream-bg: #f6efe0;
-      --cream-soft: #e9dec8;
-      --thin-black: #0d1015;
+      --bg-black: #0a0c10;
+      --page-black: #12161f;
+      --frame-black: #1b212e;
+      --thin-border: #2c3547;
       --text-white: #ffffff;
-      --text-dark: #12151b;
+      --text-soft: #e6ebf5;
       --font-size: 1.15rem;
     }
 
     body.alt-theme {
-      --cream-bg: #12161f;
-      --cream-soft: #1d232e;
-      --thin-black: #f6efe0;
+      --bg-black: #050608;
+      --page-black: #0d1017;
+      --frame-black: #161b26;
+      --thin-border: #3a465e;
       --text-white: #ffffff;
-      --text-dark: #ffffff;
+      --text-soft: #ffffff;
     }
 
     *, *::before, *::after {
@@ -36,7 +38,7 @@
       line-height: 2.05;
       color: var(--text-white);
       font-weight: 600;
-      background: linear-gradient(180deg, #0b0d10 0%, #151922 55%, #f6efe0 100%) fixed;
+      background: var(--bg-black);
     }
 
     .topbar {
@@ -49,15 +51,15 @@
       align-items: center;
       gap: 10px;
       padding: 12px 18px;
-      background: rgba(11, 13, 16, 0.96);
-      border-bottom: 1px solid var(--cream-bg);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      background: #090b0e;
+      border-bottom: 1px solid var(--thin-border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
     }
 
     .brand {
       font-size: 1.25rem;
       font-weight: 700;
-      color: var(--cream-bg);
+      color: var(--text-white);
     }
 
     .tools {
@@ -69,16 +71,16 @@
     .tool-btn {
       padding: 6px 12px;
       border-radius: 7px;
-      border: 1px solid var(--thin-black);
-      background: var(--cream-bg);
-      color: #0d1015;
+      border: 1px solid var(--thin-border);
+      background: #171c26;
+      color: var(--text-white);
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .tool-btn:hover {
-      background: #ffffff;
+      background: #232b3a;
     }
 
     .layout {
@@ -92,12 +94,12 @@
     }
 
     .toc-box {
-      background: var(--cream-bg);
-      color: var(--text-dark);
-      border: 1px solid var(--thin-black);
+      background: var(--page-black);
+      color: var(--text-white);
+      border: 1px solid var(--thin-border);
       border-radius: 12px;
       padding: 16px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
     }
 
     .toc-box h2 {
@@ -105,8 +107,8 @@
       padding-bottom: 8px;
       font-size: 1.08rem;
       font-weight: 700;
-      color: var(--text-dark);
-      border-bottom: 1px solid var(--thin-black);
+      color: var(--text-white);
+      border-bottom: 1px solid var(--thin-border);
     }
 
     .toc-item {
@@ -118,7 +120,7 @@
       border: 1px solid transparent;
       border-radius: 8px;
       background: transparent;
-      color: var(--text-dark);
+      color: var(--text-soft);
       font-size: 0.98rem;
       font-weight: 600;
       line-height: 1.7;
@@ -127,25 +129,26 @@
 
     .toc-item.active,
     .toc-item:hover {
-      background: #0d1015;
-      color: #ffffff;
-      border-color: #0d1015;
+      background: #ffffff;
+      color: #090b0e;
+      border-color: #ffffff;
       font-weight: 700;
     }
 
     .book-frame {
-      background: var(--cream-soft);
-      border: 1px solid var(--thin-black);
+      background: var(--frame-black);
+      border: 1px solid var(--thin-border);
       border-radius: 8px 16px 16px 8px;
       padding: 8px;
       box-shadow:
-        -3px 0 0 var(--thin-black),
-        0 12px 28px rgba(0, 0, 0, 0.55);
+        -3px 0 0 var(--thin-border),
+        0 12px 28px rgba(0, 0, 0, 0.65);
     }
 
     .book-page {
-      background: var(--cream-bg);
-      border: 1px solid var(--thin-black);
+      background: var(--page-black);
+      color: var(--text-white);
+      border: 1px solid var(--thin-border);
       border-radius: 6px 12px 12px 6px;
       padding: 34px 38px 26px;
       min-height: 500px;
@@ -155,9 +158,9 @@
     }
 
     .page-header {
-      background: #0d1015;
-      color: #f6efe0;
-      border: 1px solid #0d1015;
+      background: #090b0e;
+      color: var(--text-white);
+      border: 1px solid var(--thin-border);
       border-radius: 8px;
       padding: 10px 16px;
       margin-bottom: 22px;
@@ -181,8 +184,7 @@
       margin: 0 0 18px;
       font-size: 1.52rem;
       font-weight: 700;
-      color: #ffffff;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75), 0 0 1px rgba(0, 0, 0, 0.9);
+      color: var(--text-white);
       line-height: 1.6;
     }
 
@@ -193,15 +195,14 @@
     .chapter-body p {
       margin: 0 0 18px;
       text-align: justify;
-      color: #ffffff;
+      color: var(--text-white);
       font-weight: 600;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 0 1px rgba(0, 0, 0, 0.85);
     }
 
     .page-footer {
       margin-top: 30px;
       padding-top: 16px;
-      border-top: 1px solid var(--thin-black);
+      border-top: 1px solid var(--thin-border);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -209,9 +210,9 @@
     }
 
     .page-num {
-      background: #0d1015;
-      color: #ffffff;
-      border: 1px solid #0d1015;
+      background: #090b0e;
+      color: var(--text-white);
+      border: 1px solid var(--thin-border);
       padding: 5px 12px;
       border-radius: 7px;
       font-size: 0.9rem;
@@ -219,9 +220,9 @@
     }
 
     .page-btn {
-      background: #0d1015;
-      color: #ffffff;
-      border: 1px solid #0d1015;
+      background: #ffffff;
+      color: #090b0e;
+      border: 1px solid #ffffff;
       padding: 9px 18px;
       border-radius: 8px;
       font-size: 0.94rem;
@@ -230,7 +231,7 @@
     }
 
     .page-btn:hover:not(:disabled) {
-      background: #1d232e;
+      background: #e6ebf5;
     }
 
     .page-btn:disabled {
