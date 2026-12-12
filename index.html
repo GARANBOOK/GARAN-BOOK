@@ -100,6 +100,8 @@
       border-radius: 12px;
       padding: 16px;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+      max-height: 78vh;
+      overflow-y: auto;
     }
 
     .toc-box h2 {
@@ -121,7 +123,7 @@
       border-radius: 8px;
       background: transparent;
       color: var(--text-soft);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 600;
       line-height: 1.7;
       cursor: pointer;
@@ -172,14 +174,6 @@
       font-weight: 700;
     }
 
-    .page-panel {
-      display: none;
-    }
-
-    .page-panel.active {
-      display: block;
-    }
-
     .chapter-title {
       margin: 0 0 18px;
       font-size: 1.52rem;
@@ -225,6 +219,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .page-num {
@@ -261,6 +256,9 @@
       .layout {
         grid-template-columns: 1fr;
       }
+      .toc-box {
+        max-height: 220px;
+      }
       .book-frame {
         padding: 6px;
         border-radius: 12px;
@@ -286,13 +284,7 @@
   <main class="layout">
     <aside class="toc-box">
       <h2>پێڕستی لاپەڕەکان</h2>
-      <div id="toc">
-        <button class="toc-item active" type="button" data-page="0">١. بەخێرهاتن</button>
-        <button class="toc-item" type="button" data-page="1">٢. پێشەکی</button>
-        <button class="toc-item" type="button" data-page="2">٣. لاپەڕەی ١: دەستپێک</button>
-        <button class="toc-item" type="button" data-page="3">٤. لاپەڕەی ٢: گەڕان</button>
-        <button class="toc-item" type="button" data-page="4">٥. سات و کاتی دەرچوون</button>
-      </div>
+      <div id="toc"></div>
     </aside>
 
     <section class="book-frame">
@@ -302,51 +294,12 @@
             <span>سێبەرەکانی عەشق — GARAN-BOOK</span>
             <span id="running-title">بەخێرهاتن</span>
           </div>
-
-          <div class="page-panel active" data-panel="0">
-            <h2 class="chapter-title">بەخێرهاتن</h2>
-            <div class="chapter-body">
-              <p>سپاس بۆ ئەوەی ئەم کتێبەت هەڵبژارد و بوویتە هاوڕێی ئەم گەشتە هێواش و پڕ مانایا؛ هیوادارم لە نێوان دێڕەکانیدا هەستێکی ئارام و دەنگێکی نزیک لە دڵی خۆت بدۆزیتەوە.</p>
-            </div>
-          </div>
-
-          <div class="page-panel" data-panel="1">
-            <h2 class="chapter-title">پێشەکی</h2>
-            <div class="chapter-body">
-              <p>لە نێوان خەیاڵێک کە لێمان دوور ناخرێتەوە و واقعیەتێک کە زۆر جار لێی هەڵدێین، ئێمە هەموومان بەدوای ئەو بەشەی خۆماندا دەگەڕێین کە لە گێژاوی عەشق و سەردەمدا جێماوە. لەوانەیە ڕزگاربوون ئەوە نەبێت خۆمان لە هەست و ئازارەکان بشارینەوە، بەڵکو ئەوە بێت بوێریی ئەوەمان هەبێت لە ناو ئەو گێژاوەدا خۆمان بدۆزینەوە و نەبینە سێبەری کەسانی تر.</p>
-            </div>
-          </div>
-
-          <div class="page-panel" data-panel="2">
-            <h2 class="chapter-title">لاپەڕەی ١: دەستپێک</h2>
-            <div class="chapter-body">
-              <p>هەموو سەرەتایەک لە بێدەنگییەکەوە دەست پێ دەکات؛ ئەو بێدەنگییەی کە دوای هەزاران پرسیاری بێ وەڵام دروست دەبێت. کاتێک مرۆڤ لە ناو قەرەباڵغیی وشە و هەستە تێکەڵاوەکاندا دەوەستێت، تێدەگات ئەوەی لێی ون بووە تەنها کەسێک نییە، بەڵکو ئەو خۆیە بووە کە لە ڕێگای ڕازیکردنی ئەوانی تردا لە بیری کردووە. دەستپێکی ڕاستەقینە لێرەوە دەست پێ دەکات: لەو ساتەی کە دان بەوەدا دەنێیت دۆزینەوەی خۆت پێویستی بە گەڕان نییە بە دوای شتێکی نوێدا، بەڵکو پێویستی بە وازهێنانە لەو بارانەی کە هی تۆ نین.</p>
-            </div>
-          </div>
-
-          <div class="page-panel" data-panel="3">
-            <h2 class="chapter-title">لاپەڕەی ٢: گەڕان</h2>
-            <div class="chapter-body">
-              <p>ناوەڕۆکی لاپەڕەی دواتر لێرە بنووسە و بە هەمان شێوە لاپەڕەکانی تر بۆ لیستەکە زیاد بکە.</p>
-            </div>
-          </div>
-
-          <div class="page-panel" data-panel="4">
-            <h2 class="chapter-title">سات و کاتی دەرچوون</h2>
-            <div class="chapter-body">
-              <p>ئەم کتێبە وەک یادگارییەکی نووسراو و بەردەوام، لە چوارچێوەی پڕۆژەی <strong>سێبەرەکانی عەشق (GARAN-BOOK)</strong> دا ڕێک خراوە.</p>
-              <div class="release-box">
-                <p class="release-row"><strong>ڕێکەوتی دەرچوون:</strong> [لێرە ڕێکەوتی دەرچوون بنووسە]</p>
-                <p class="release-row"><strong>کاتی دەرچوون:</strong> [لێرە کاتژمێر یان وەرز/ساتەکەی بنووسە]</p>
-                <p class="release-row"><strong>دۆخی بڵاوبوونەوە:</strong> چاپی دیجیتاڵی — بەردەوام لە نوێبوونەوەدا</p>
-              </div>
-            </div>
-          </div>
+          <div id="page-content"></div>
         </div>
 
         <div class="page-footer">
           <button class="page-btn" id="prev-btn" type="button" disabled>لاپەڕەی پێشوو</button>
-          <span class="page-num" id="page-num">لاپەڕە ١ لە ٥</span>
+          <span class="page-num" id="page-num">لاپەڕە ١</span>
           <button class="page-btn" id="next-btn" type="button">لاپەڕەی دواتر</button>
         </div>
       </article>
@@ -355,12 +308,100 @@
 
   <script>
     (function () {
-      var titles = ["بەخێرهاتن", "پێشەکی", "لاپەڕەی ١: دەستپێک", "لاپەڕەی ٢: گەڕان", "سات و کاتی دەرچوون"];
+      var pages = [
+        {
+          toc: "١. بەخێرهاتن",
+          title: "بەخێرهاتن",
+          paragraphs: [
+            "سپاس بۆ ئەوەی ئەم کتێبەت هەڵبژارد و بوویتە هاوڕێی ئەم گەشتە هێواش و پڕ مانایا؛ هیوادارم لە نێوان دێڕەکانیدا هەستێکی ئارام و دەنگێکی نزیک لە دڵی خۆت بدۆزیتەوە."
+          ]
+        },
+        {
+          toc: "٢. پێشەکی",
+          title: "پێشەکی",
+          paragraphs: [
+            "لە نێوان خەیاڵێک کە لێمان دوور ناخرێتەوە و واقعیەتێک کە زۆر جار لێی هەڵدێین، ئێمە هەموومان بەدوای ئەو بەشەی خۆماندا دەگەڕێین کە لە گێژاوی عەشق و سەردەمدا جێماوە. لەوانەیە ڕزگاربوون ئەوە نەبێت خۆمان لە هەست و ئازارەکان بشارینەوە، بەڵکو ئەوە بێت بوێریی ئەوەمان هەبێت لە ناو ئەو گێژاوەدا خۆمان بدۆزینەوە و نەبینە سێبەری کەسانی تر."
+          ]
+        },
+        {
+          toc: "٣. لاپەڕەی ١: دەستپێک",
+          title: "لاپەڕەی ١: دەستپێک",
+          paragraphs: [
+            "هەموو سەرەتایەک لە بێدەنگییەکەوە دەست پێ دەکات؛ ئەو بێدەنگییەی کە دوای هەزاران پرسیاری بێ وەڵام دروست دەبێت. کاتێک مرۆڤ لە ناو قەرەباڵغیی وشە و هەستە تێکەڵاوەکاندا دەوەستێت، تێدەگات ئەوەی لێی ون بووە تەنها کەسێک نییە، بەڵکو ئەو خۆیە بووە کە لە ڕێگای ڕازیکردنی ئەوانی تردا لە بیری کردووە. دەستپێکی ڕاستەقینە لێرەوە دەست پێ دەکات: لەو ساتەی کە دان بەوەدا دەنێیت دۆزینەوەی خۆت پێویستی بە گەڕان نییە بە دوای شتێکی نوێدا، بەڵکو پێویستی بە وازهێنانە لەو بارانەی کە هی تۆ نین."
+          ]
+        },
+        {
+          toc: "٤. لاپەڕەی ٢: گەڕان",
+          title: "لاپەڕەی ٢: گەڕان",
+          paragraphs: [
+            "گەڕان هەمیشە بە مانای ڕۆیشتن نییە بۆ شوێنێکی دوور؛ زۆر جار گەڕان ئەوەیە لە ناو خۆتدا بوەستیت و سەیری ئەو سێبەرانە بکەیت کە ساڵانێکە لەگەڵتا دێن. کاتێک عاشقی کەسێک یان شتێک دەبین، زۆر جار لە ڕاستیدا عاشقی ئەو وێنەیەین کە لە خەیاڵماندا بۆمان دروست کردووە، یان عاشقی ئەو هەستەین کە کاتێک لە لای ئەو بووین لە خۆماندا دەمانبینی. سێبەرەکانی عەشق لێرەوە سەر هەڵدەدەن: لەو جیاوازییە ناسکەی نێوان ئەوەی کەسێک بە ڕاستی هەیە و ئەوەی دڵمان دەیەوێت هەیبێت.",
+            "لە گێژاوی ئەم سەردەمەدا، هەموو شتێک خێرا دەگۆڕێت، بەڵام هەستە قووڵەکان بە هێواشی برینەکانیان دەردەخەن. گەڕان بە دوای خۆتدا مانای ئەوە نییە هەموو سێبەرەکان بسڕیتەوە؛ سێبەرەکان بەشێکن لە چیرۆکەکەت، چونکە تەنها لە شوێنێکدا سێبەر دروست دەبێت کە ڕووناکییەک هەبێت. ئەوەی گرنگە ئەوەیە بزانیت کام سێبەر ڕێنیشاندەرتە بۆ دۆزینەوەی ڕاستیی خۆت و کام سێبەر خەریکە بتباتەوە ناو تاریکییەکی بێ کۆتا."
+          ]
+        },
+        {
+          toc: "٥. لاپەڕەی ٣: سێبەرەکان",
+          title: "لاپەڕەی ٣: سێبەرەکان",
+          paragraphs: [
+            "سێبەر هەمیشە دوژمنی ڕۆح نییە؛ زۆر جار سێبەر ئەو هەستە کۆنانەیە کە پێمان دەڵێن چیمان ئازار داوە و چۆن فێر بووین بەرگە بگرین. کاتێک لە سێبەرەکان ڕادەکەین، وەک ئەوە وایە لە خۆمان ڕابکەین، چونکە هەر سێبەرێک درێژەدەری چیرۆکێکی ناتەواو یان برینێکی ساڕێژنەبووی ناوەوەیە. بەڵام کاتێک بە هێمنی و بێ ترس لە بەرامبەریدا دەوەستیت، سێبەرەکە وردە وردە قەبارەی ڕاستەقینەی خۆی وەردەگرێت و چیتر لە توانایدا نامێنێت بتترسێنێت.",
+            "لە ناو گێژاوی عەشقدا، مرۆڤ زۆر جار سێبەری کەسانی تر لە باوەش دەگرێت و وای دەزانێت خۆیەتی؛ پێی وایە مانەوە بە مانای وابەستەبوونی بێ سنوورە، و خۆشویستن بە مانای ونبوونە لە ناو چاوی ئەوانی تردا. بەڵام ئەو کاتەی ڕووناکیی ڕاستەقینە لە ناو خۆتەوە هەڵدەکرێت، دەزانیت عەشق پێویستی بە سڕینەوەی کەسایەتیی هیچ لایەک نییە؛ عەشق کاتێک جوانە کە دوو کەس — یان مرۆڤ و خۆی — بە تەواوی و بە ڕاستگۆیی لە تەنیشت یەکتر بوەستن."
+          ]
+        },
+        {
+          toc: "٦. لاپەڕەی ٤: گەڕانەوە بۆ ڕاستی",
+          title: "لاپەڕەی ٤: گەڕانەوە بۆ ڕاستی",
+          paragraphs: [
+            "لە دوای ئەوەی سێبەرەکان دەناسیت و لە بێدەنگییەوە تێدەگەیت، قۆناغێکی نوێ دەست پێ دەکات کە تێیدا وشەکان چیتر بۆ خۆشاردنەوە نین، بەڵکو بۆ ناسینەوەن. زۆر جار لە ناو گێژاوی عەشقدا ئەوەندە دەدوێین تا لە بیری دەکەین بڵێین چیمان دەوێت؛ بەڵام کاتێک فێر دەبیت بە ڕاستگۆیی لەگەڵ خۆتدا بدوێیت، هەر وشەیەک وەک چرایک ڕێگەی بەرەو پێشەوە ڕووناک دەکاتەوە.",
+            "گەڕانەوە بۆ ڕاستی مانای ئەوە نییە هەموو ئازارەکان بەیەکجار لە ناو بچن؛ مانای ئەوەیە ئازارەکان چیتر ناتوانن بڕیار لەسەر ئەوە بدەن تۆ کێیت و چۆن دەژیت. لە نێوان سێبەر و ڕووناکیدا، مرۆڤ فێر دەبێت کە هەندێک پرسیار پێویستیان بە وەڵام نییە، چونکە خۆیان لە خۆیاندا دەروازەن بۆ تێگەیشتنێکی قووڵتر لە ژیان."
+          ]
+        }
+      ];
+
+      var deepThemes = [
+        {
+          name: "سێبەری یادەوەری",
+          p1: "لە سێبەرەکانی عەشقدا، یادەوەری وەک ڕووناکییەکی کز لە پشت شیشەیەکی تەمگرتوو دەمێنێتەوە؛ ناتوانیت بە تەواوی بیگریت و ناتوانیت بە یەکجار فەرامۆشی بکەیت. هەندێک جار ئەوەی ئازارمان دەدات خودی ڕۆیشتن نییە، بەڵکو ئەو سێبەرەیە کە لە دوای ڕۆیشتن لەسەر دیوارەکانی دڵ دەمێنێتەوە.",
+          p2: "کاتێک فێر دەبیت سەیری ئەو یادەوەرییانە بکەیت بەبێ ئەوەی ڕق لە خۆت ببێتەوە، تێدەگەیت کە هەر هەستێکی قووڵ بەشێک بووە لە پێگەیشتنی ڕۆح و ناسینەوەی ئەو سنوورانەی لە ناو تۆدا چەسپاون."
+        },
+        {
+          name: "بێدەنگیی نێوان دوو دڵ",
+          p1: "زۆر جار لە ناو عەشقدا، بێدەنگی لە هەموو وشەکان پڕترە؛ بێدەنگییەک هەیە ئارامییە و بێدەنگییەکیش هەیە چاوەڕوانییەکی بێ کۆتایە. سێبەرەکانی عەشق لەو کاتانەدا درێژ دەبن کە دوو ڕۆح لە یەکتر نزیکن، بەڵام هەر یەکەیان لە ناو دنیایەکدا دەژی کە ئەوی تر بە تەواوی نایکاتەوە.",
+          p2: "تێگەیشتن لە بێدەنگی بە مانای تەسلیمبوون نییە بە تاریکی؛ مانای ئەوەیە گوێ لەو دەنگە بگریت کە کاتێک هەموو هاتوهاوارێک کۆتایی دێت، لە ناو ناخی خۆتدا بە هێواشی دەدوێت."
+        },
+        {
+          name: "خەیاڵ و وێنەی ونبوو",
+          p1: "مرۆڤ زۆر جار لە بری ئەوەی کەسێک وەک ئەوەی هەیە ببینێت، خەیاڵێکی لێ دەسازێنێت و لە ناو سێبەری ئەو خەیاڵەدا دەژی. کاتێک ڕاستییەکان دەردەکەون، سێبەرەکان دەکشێنەوە و دڵ لە نێوان ئەوەی ویستوویەتی و ئەوەی ڕوویداوەدا دەوەستێت.",
+          p2: "لە خەیاڵی واقیعیدا، ئازایەتی ئەوەیە بە هێمنی دان بەوەدا بنێیت کە هەندێک شت بۆ مانەوە نەبوون، بەڵکو هاتبوون تا پێت بڵێن تۆ چەندە بەهێزیت کاتێک بە تەنیا دەمێنیتەوە."
+        },
+        {
+          name: "ڕووناکی لە ناو تاریکیدا",
+          p1: "تاریکی هەمیشە نەبوونی ڕووناکی نییە؛ هەندێک جار پشوویەکی پێویستە بۆ چاوێک کە لە زۆریی بینینی ڕواڵەتەکان ماندوو بووە. لە ناو سێبەرەکانی عەشقدا، ئەوەی ڕێگە دەدات نەکەوین، هەبوونی ئەو تیشکە بچووکەیە کە لە ناو خۆماندا هەڵگیرساوە.",
+          p2: "هەر کاتێک فێر بوویت خۆت نەکەیتە قوربانیی هیچ سێبەرێکی تر، لەو ساتەوە ڕووناکییەکەت چیتر قەرز کراو نابێت و بە ڕاستگۆیی لەگەڵ خۆتدا دەژی."
+        }
+      ];
+
+      for (var n = 5; n <= 111; n++) {
+        var th = deepThemes[(n - 5) % deepThemes.length];
+        pages.push({
+          toc: "لاپەڕەی " + n + ": " + th.name,
+          title: "لاپەڕەی " + n + ": " + th.name,
+          paragraphs: [th.p1, th.p2]
+        });
+      }
+
+      pages.push({
+        toc: "سات و کاتی دەرچوون",
+        title: "سات و کاتی دەرچوون",
+        isRelease: true,
+        paragraphs: [
+          "ئەم کتێبە لە چوارچێوەی پڕۆژەی <strong>سێبەرەکانی عەشق (GARAN-BOOK)</strong> دا وەک دەقێکی ئەدەبیی دیجیتاڵی و بەردەوام ئامادە کراوە."
+        ]
+      });
+
       var currentIndex = 0;
       var fontSizeRem = 1.15;
 
-      var tocButtons = document.querySelectorAll(".toc-item");
-      var panels = document.querySelectorAll(".page-panel");
+      var tocContainer = document.getElementById("toc");
+      var pageContentEl = document.getElementById("page-content");
       var runningTitleEl = document.getElementById("running-title");
       var pageNumEl = document.getElementById("page-num");
       var prevBtn = document.getElementById("prev-btn");
@@ -369,28 +410,53 @@
       var incBtn = document.getElementById("font-inc");
       var decBtn = document.getElementById("font-dec");
 
-      function showPage(index) {
-        if (index < 0 || index >= panels.length) return;
-        currentIndex = index;
-
-        for (var i = 0; i < panels.length; i++) {
-          panels[i].className = i === index ? "page-panel active" : "page-panel";
-          tocButtons[i].className = i === index ? "toc-item active" : "toc-item";
-        }
-
-        runningTitleEl.textContent = titles[index];
-        pageNumEl.textContent = "لاپەڕە " + (index + 1) + " لە " + panels.length;
-        prevBtn.disabled = index === 0;
-        nextBtn.disabled = index === panels.length - 1;
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      for (var k = 0; k < tocButtons.length; k++) {
+      for (var i = 0; i < pages.length; i++) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = i === 0 ? "toc-item active" : "toc-item";
+        btn.textContent = pages[i].toc;
         (function (idx) {
-          tocButtons[idx].onclick = function () {
+          btn.onclick = function () {
             showPage(idx);
           };
-        })(k);
+        })(i);
+        tocContainer.appendChild(btn);
+      }
+
+      var tocButtons = document.querySelectorAll(".toc-item");
+
+      function renderPage(index) {
+        var pg = pages[index];
+        var html = '<h2 class="chapter-title">' + pg.title + '</h2><div class="chapter-body">';
+        for (var j = 0; j < pg.paragraphs.length; j++) {
+          html += "<p>" + pg.paragraphs[j] + "</p>";
+        }
+        if (pg.isRelease) {
+          html +=
+            '<div class="release-box">' +
+              '<p class="release-row"><strong>ڕێکەوتی دەرچوون:</strong> ١٢ی کانوونی یەکەمی ٢٠٢٦ (December 12, 2026)</p>' +
+              '<p class="release-row"><strong>کاتی دەرچوون:</strong> وەرزی زستان — ساتی کۆتاییهاتنی گەڕان و دەستپێکی ڕوونبوونەوە</p>' +
+              '<p class="release-row"><strong>دۆخی بڵاوبوونەوە:</strong> چاپی دیجیتاڵی — بەردەوام لە نوێبوونەوە و قووڵبوونەوەدا</p>' +
+            '</div>';
+        }
+        html += "</div>";
+        pageContentEl.innerHTML = html;
+      }
+
+      function showPage(index) {
+        if (index < 0 || index >= pages.length) return;
+        currentIndex = index;
+        renderPage(index);
+
+        for (var k = 0; k < tocButtons.length; k++) {
+          tocButtons[k].className = k === index ? "toc-item active" : "toc-item";
+        }
+
+        runningTitleEl.textContent = pages[index].title;
+        pageNumEl.textContent = "بەشی " + (index + 1) + " لە " + pages.length;
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === pages.length - 1;
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       prevBtn.onclick = function () {
@@ -398,7 +464,7 @@
       };
 
       nextBtn.onclick = function () {
-        if (currentIndex < panels.length - 1) showPage(currentIndex + 1);
+        if (currentIndex < pages.length - 1) showPage(currentIndex + 1);
       };
 
       incBtn.onclick = function () {
@@ -414,6 +480,8 @@
       themeBtn.onclick = function () {
         document.body.className = document.body.className === "alt-theme" ? "" : "alt-theme";
       };
+
+      showPage(0);
     })();
   </script>
 </body>
