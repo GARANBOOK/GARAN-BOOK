@@ -6,209 +6,53 @@
   <title>کتێبی گاران — GARAN-BOOK</title>
   <style>
     @font-face {
-      font-family: 'RudawBoldFont';
+      font-family: 'RudawFont';
       src: url('https://www.kurdfonts.com/dl/tmp/5977753/rudawbold.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: 'RudawBoldFont';
-      src: url('https://www.kurdfonts.com/dl/tmp/5977753/rudawbold.ttf') format('truetype');
-      font-weight: bold;
-      font-style: normal;
       font-display: swap;
     }
 
     :root {
-      --bg-outer: #0b0d10;
-      --cream-bg: #f6efe0;
-      --cream-soft: #e9dec8;
-      --thin-black: #0d1015;
-      --text-white: #ffffff;
-      --text-dark: #12151b;
-      --font-size: 1.14rem;
+      --cream: #f6efe0;
+      --black: #0d1015;
+      --fs: 1.14rem;
     }
 
-    body.alt-theme {
-      --bg-outer: #f6efe0;
-      --cream-bg: #0f1217;
-      --cream-soft: #1d232e;
-      --thin-black: #f6efe0;
-      --text-white: #ffffff;
-      --text-dark: #ffffff;
-    }
-
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
-      font-family: 'RudawBoldFont', sans-serif !important;
+      font-family: 'RudawFont', sans-serif !important;
     }
 
-    html, body {
+    body {
       margin: 0;
-      font-family: 'RudawBoldFont', sans-serif !important;
-      background: linear-gradient(180deg, #0b0d10 0%, #141820 55%, #f6efe0 100%);
-      background-attachment: fixed;
-      color: var(--text-white);
-      line-height: 2.05;
       min-height: 100vh;
+      line-height: 2.05;
+      color: #ffffff;
+      background: linear-gradient(180deg, #0b0d10 0%, #151922 55%, var(--cream) 100%) fixed;
     }
 
     .topbar {
-      background: rgba(11, 13, 16, 0.95);
-      border-bottom: 1px solid var(--cream-bg);
-      padding: 12px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
       position: sticky;
       top: 0;
-      z-index: 20;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #0d1015;
+      border-bottom: 1px solid var(--cream);
     }
 
     .brand {
-      font-weight: 700;
       font-size: 1.25rem;
-      color: var(--cream-bg);
+      font-weight: 700;
+      color: var(--cream);
     }
 
     .tools {
       display: flex;
-      align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-    }
+      flex-wrap
 
-    .tool-btn {
-      background: var(--cream-bg);
-      color: #0d1015;
-      border: 1px solid var(--thin-black);
-      padding: 6px 12px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .tool-btn:hover {
-      background: #ffffff;
-    }
-
-    .layout {
-      max-width: 1060px;
-      margin: 24px auto;
-      padding: 0 14px 40px;
-      display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    .toc-box {
-      background: var(--cream-bg);
-      color: var(--text-dark);
-      border: 1px solid var(--thin-black);
-      border-radius: 12px;
-      padding: 16px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
-    }
-
-    .toc-box h2 {
-      margin: 0 0 12px;
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      border-bottom: 1px solid var(--thin-black);
-      padding-bottom: 8px;
-    }
-
-    .toc-item {
-      display: block;
-      width: 100%;
-      text-align: right;
-      background: transparent;
-      border: 1px solid transparent;
-      padding: 9px 11px;
-      margin-bottom: 6px;
-      border-radius: 8px;
-      color: var(--text-dark);
-      cursor: pointer;
-      font-size: 0.98rem;
-      line-height: 1.7;
-    }
-
-    .toc-item.active,
-    .toc-item:hover {
-      background: var(--thin-black);
-      color: var(--text-white);
-      border-color: var(--thin-black);
-      font-weight: 700;
-    }
-
-    .book-frame {
-      background: var(--cream-soft);
-      padding: 8px;
-      border-radius: 8px 16px 16px 8px;
-      border: 1px solid var(--thin-black);
-      box-shadow:
-        -3px 0 0 var(--thin-black),
-        0 12px 28px rgba(0, 0, 0, 0.55);
-    }
-
-    .book-page {
-      background: var(--cream-bg);
-      color: var(--text-white);
-      border: 1px solid var(--thin-black);
-      border-radius: 6px 12px 12px 6px;
-      padding: 36px 40px 28px;
-      min-height: 520px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .page-header {
-      background: #0d1015;
-      color: var(--cream-bg);
-      border: 1px solid var(--thin-black);
-      border-radius: 8px;
-      padding: 10px 16px;
-      margin-bottom: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      font-size: 0.9rem;
-    }
-
-    .chapter-title {
-      margin: 0 0 20px;
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: #ffffff;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7), 0 0 1px rgba(0, 0, 0, 0.9);
-      line-height: 1.6;
-    }
-
-    .chapter-body {
-      font-size: var(--font-size);
-      color: #ffffff;
-    }
-
-    .chapter-body p {
-      margin: 0 0 18px;
-      text-align: justify;
-      color: #ffffff;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65), 0 0 1px rgba(0, 0, 0, 0.85);
-    }
-
-    .page-panel {
-      display: none;
-    }
-
-    .page-panel.active {
-      display
+    
