@@ -9,13 +9,14 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-blur: 10px;
-      --bg-opacity: 0.42;
-      --bg-overlay: rgba(10, 12, 16, 0.72);
+      --bg-blur: 4px;
+      --bg-opacity: 0.65;
+      --bg-overlay: rgba(10, 12, 16, 0.36);
+      --preface-cover-opacity: 0.92;
 
       --bg-black: #0a0c10;
-      --page-black: rgba(18, 22, 31, 0.9);
-      --frame-black: rgba(27, 33, 46, 0.92);
+      --page-black: rgba(18, 22, 31, 0.88);
+      --frame-black: rgba(27, 33, 46, 0.9);
       --surface-dark: rgba(9, 11, 14, 0.92);
       --btn-bg: rgba(23, 28, 38, 0.92);
       --btn-hover: rgba(35, 43, 58, 0.96);
@@ -30,10 +31,10 @@
     }
 
     body.alt-theme {
-      --bg-overlay: rgba(5, 6, 8, 0.78);
+      --bg-overlay: rgba(5, 6, 8, 0.42);
       --bg-black: #050608;
-      --page-black: rgba(13, 16, 23, 0.92);
-      --frame-black: rgba(22, 27, 38, 0.94);
+      --page-black: rgba(13, 16, 23, 0.9);
+      --frame-black: rgba(22, 27, 38, 0.92);
       --surface-dark: rgba(5, 6, 8, 0.94);
       --btn-bg: rgba(20, 25, 35, 0.94);
       --btn-hover: rgba(32, 40, 56, 0.98);
@@ -43,11 +44,12 @@
     }
 
     body.light-mode {
-      --bg-overlay: rgba(244, 241, 234, 0.76);
+      --bg-overlay: rgba(244, 241, 234, 0.34);
       --bg-black: #ebe6dc;
-      --page-black: rgba(255, 253, 249, 0.9);
-      --frame-black: rgba(223, 216, 202, 0.92);
+      --page-black: rgba(255, 253, 249, 0.88);
+      --frame-black: rgba(223, 216, 202, 0.9);
       --surface-dark: rgba(245, 241, 232, 0.94);
+      --btn-bg: rgba(247, 244, 37, 0.94);
       --btn-bg: rgba(247, 244, 237, 0.94);
       --btn-hover: rgba(233, 227, 213, 0.98);
       --thin-border: #cfc6b6;
@@ -77,11 +79,11 @@
 
     .bg-cover-layer {
       position: fixed;
-      inset: -32px;
+      inset: -16px;
       z-index: -2;
       filter: blur(var(--bg-blur));
       opacity: var(--bg-opacity);
-      transform: scale(1.05);
+      transform: scale(1.02);
       pointer-events: none;
       transition: filter 0.15s ease, opacity 0.15s ease;
       display: flex;
@@ -324,6 +326,47 @@
       font-weight: 600;
     }
 
+    .preface-cover-card {
+      margin: 18px auto 24px;
+      max-width: 360px;
+      background: var(--surface-dark);
+      border: 1px solid var(--thin-border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    .preface-cover-frame {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--thin-border);
+      background: #101215;
+    }
+
+    .preface-cover-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      opacity: var(--preface-cover-opacity);
+      transition: opacity 0.15s ease;
+    }
+
+    .preface-cover-controls {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .preface-cover-controls input[type="range"] {
+      flex: 1;
+      accent-color: var(--text-white);
+      cursor: pointer;
+    }
+
     .author-line {
       margin-top: 14px;
       padding-top: 12px;
@@ -411,61 +454,61 @@
   </style>
 </head>
 <body>
-  <div class="bg-cover-layer" id="bg-cover-layer" aria-hidden="true">
-    <svg class="bg-cover-art" viewBox="0 0 1200 1600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="glowCenter" cx="50%" cy="56%" r="42%">
-          <stop offset="0%" stop-color="#7c1d18" stop-opacity="0.55" />
-          <stop offset="55%" stop-color="#291213" stop-opacity="0.25" />
-          <stop offset="100%" stop-color="#0b0c0e" stop-opacity="0" />
-        </radialGradient>
-        <linearGradient id="titleMetal" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#d6d9de" />
-          <stop offset="50%" stop-color="#9aa1ab" />
-          <stop offset="100%" stop-color="#6f7682" />
-        </linearGradient>
-      </defs>
-      <rect width="1200" height="1600" fill="#101215" />
-      <rect x="210" y="135" width="780" height="1330" rx="18" fill="#14161a" stroke="#252930" stroke-width="4" />
-      <rect x="945" y="135" width="45" height="1330" rx="8" fill="#0c0d10" opacity="0.65" />
-      <ellipse cx="600" cy="890" rx="340" ry="420" fill="url(#glowCenter)" />
-      <path d="M350 610 Q420 560 460 660 T560 720" fill="none" stroke="#474c54" stroke-width="3" opacity="0.28" />
-      <path d="M770 540 Q710 620 740 710 T670 830" fill="none" stroke="#474c54" stroke-width="3" opacity="0.28" />
-      <text x="580" y="420" text-anchor="middle" fill="url(#titleMetal)" font-size="112" font-weight="700">سێبەری عەشق</text>
-      <!-- سێبەری دوو کەس -->
-      <g fill="#07080a" opacity="0.92">
-        <circle cx="545" cy="705" r="42" />
-        <path d="M475 765 Q545 735 615 775 L635 1095 L455 1095 Z" />
-        <circle cx="660" cy="752" r="35" />
-        <path d="M605 795 Q665 785 715 845 L735 1110 L585 1110 Z" />
-        <path d="M565 795 Q625 765 655 775" stroke="#07080a" stroke-width="24" stroke-linecap="round" fill="none" />
-        <path d="M515 815 Q575 845 635 815" stroke="#07080a" stroke-width="22" stroke-linecap="round" fill="none" />
-      </g>
-      <!-- گوڵەباخ و گەڵا -->
-      <g stroke="#2a2d33" stroke-width="5" fill="none" opacity="0.65">
-        <path d="M845 760 C820 650 865 560 890 480" />
-        <ellipse cx="835" cy="640" rx="28" ry="11" transform="rotate(-25 835 640)" fill="#1d2025" />
-        <ellipse cx="875" cy="575" rx="26" ry="10" transform="rotate(20 875 575)" fill="#1d2025" />
-        <circle cx="890" cy="470" r="46" fill="#1b1e23" />
-      </g>
-      <g stroke="#5c1614" stroke-width="5" fill="none">
-        <path d="M775 1145 C750 1010 770 905 795 820" />
-        <path d="M768 1030 C725 1015 705 1035 725 1055 C745 1065 765 1045 768 1030 Z" fill="#4a1110" />
-        <path d="M782 940 C825 925 845 945 825 965 C805 975 785 955 782 940 Z" fill="#4a1110" />
-      </g>
-      <g transform="translate(795, 805)">
-        <circle cx="0" cy="0" r="54" fill="#6d1614" />
-        <path d="M-42 -12 C-45 -48 8 -62 34 -34 C54 -12 42 32 8 44 C-26 54 -48 22 -42 -12 Z" fill="#8d1b18" />
-        <path d="M-22 -8 C-24 -32 6 -40 22 -22 C34 -8 24 20 4 26 C-16 32 -26 12 -22 -8 Z" fill="#520e0d" />
-      </g>
-      <!-- پەڕی گوڵ -->
-      <ellipse cx="430" cy="1135" rx="14" ry="7" transform="rotate(-20 430 1135)" fill="#7d1715" opacity="0.8" />
-      <ellipse cx="485" cy="1152" rx="16" ry="8" transform="rotate(15 485 1152)" fill="#5c1211" opacity="0.85" />
-      <ellipse cx="675" cy="1148" rx="15" ry="7" transform="rotate(-12 675 1148)" fill="#871917" opacity="0.8" />
-      <ellipse cx="730" cy="1162" rx="13" ry="6" transform="rotate(24 730 1162)" fill="#631312" opacity="0.85" />
-      <text x="580" y="1320" text-anchor="middle" fill="#b8bec8" font-size="44" font-weight="600" letter-spacing="2">Hozan Taher</text>
-    </svg>
-  </div>
+  <svg id="book-cover-template" viewBox="0 0 1200 1600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <defs>
+      <radialGradient id="glowCenter" cx="50%" cy="56%" r="42%">
+        <stop offset="0%" stop-color="#7c1d18" stop-opacity="0.55" />
+        <stop offset="55%" stop-color="#291213" stop-opacity="0.25" />
+        <stop offset="100%" stop-color="#0b0c0e" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="titleMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#d6d9de" />
+        <stop offset="50%" stop-color="#9aa1ab" />
+        <stop offset="100%" stop-color="#6f7682" />
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="1600" fill="#101215" />
+    <rect x="210" y="135" width="780" height="1330" rx="18" fill="#14161a" stroke="#252930" stroke-width="4" />
+    <rect x="945" y="135" width="45" height="1330" rx="8" fill="#0c0d10" opacity="0.65" />
+    <ellipse cx="600" cy="890" rx="340" ry="420" fill="url(#glowCenter)" />
+    <path d="M350 610 Q420 560 460 660 T560 720" fill="none" stroke="#474c54" stroke-width="3" opacity="0.28" />
+    <path d="M770 540 Q710 620 740 710 T670 830" fill="none" stroke="#474c54" stroke-width="3" opacity="0.28" />
+    <text x="580" y="420" text-anchor="middle" fill="url(#titleMetal)" font-size="112" font-weight="700">سێبەری عەشق</text>
+    <!-- سێبەری دوو کەس -->
+    <g fill="#07080a" opacity="0.92">
+      <circle cx="545" cy="705" r="42" />
+      <path d="M475 765 Q545 735 615 775 L635 1095 L455 1095 Z" />
+      <circle cx="660" cy="752" r="35" />
+      <path d="M605 795 Q665 785 715 845 L735 1110 L585 1110 Z" />
+      <path d="M565 795 Q625 765 655 775" stroke="#07080a" stroke-width="24" stroke-linecap="round" fill="none" />
+      <path d="M515 815 Q575 845 635 815" stroke="#07080a" stroke-width="22" stroke-linecap="round" fill="none" />
+    </g>
+    <!-- گوڵەباخ و گەڵا -->
+    <g stroke="#2a2d33" stroke-width="5" fill="none" opacity="0.65">
+      <path d="M845 760 C820 650 865 560 890 480" />
+      <ellipse cx="835" cy="640" rx="28" ry="11" transform="rotate(-25 835 640)" fill="#1d2025" />
+      <ellipse cx="875" cy="575" rx="26" ry="10" transform="rotate(20 875 575)" fill="#1d2025" />
+      <circle cx="890" cy="470" r="46" fill="#1b1e23" />
+    </g>
+    <g stroke="#5c1614" stroke-width="5" fill="none">
+      <path d="M775 1145 C750 1010 770 905 795 820" />
+      <path d="M768 1030 C725 1015 705 1035 725 1055 C745 1065 765 1045 768 1030 Z" fill="#4a1110" />
+      <path d="M782 940 C825 925 845 945 825 965 C805 975 785 955 782 940 Z" fill="#4a1110" />
+    </g>
+    <g transform="translate(795, 805)">
+      <circle cx="0" cy="0" r="54" fill="#6d1614" />
+      <path d="M-42 -12 C-45 -48 8 -62 34 -34 C54 -12 42 32 8 44 C-26 54 -48 22 -42 -12 Z" fill="#8d1b18" />
+      <path d="M-22 -8 C-24 -32 6 -40 22 -22 C34 -8 24 20 4 26 C-16 32 -26 12 -22 -8 Z" fill="#520e0d" />
+    </g>
+    <!-- پەڕی گوڵ -->
+    <ellipse cx="430" cy="1135" rx="14" ry="7" transform="rotate(-20 430 1135)" fill="#7d1715" opacity="0.8" />
+    <ellipse cx="485" cy="1152" rx="16" ry="8" transform="rotate(15 485 1152)" fill="#5c1211" opacity="0.85" />
+    <ellipse cx="675" cy="1148" rx="15" ry="7" transform="rotate(-12 675 1148)" fill="#871917" opacity="0.8" />
+    <ellipse cx="730" cy="1162" rx="13" ry="6" transform="rotate(24 730 1162)" fill="#631312" opacity="0.85" />
+    <text x="580" y="1320" text-anchor="middle" fill="#b8bec8" font-size="44" font-weight="600" letter-spacing="2">Hozan Taher</text>
+  </svg>
+
+  <div class="bg-cover-layer" id="bg-cover-layer" aria-hidden="true"></div>
   <div class="bg-tint-layer" aria-hidden="true"></div>
 
   <header class="topbar">
@@ -473,13 +516,13 @@
     <div class="tools">
       <label class="slider-control" for="blur-slider">
         <span>بلوور</span>
-        <input id="blur-slider" type="range" min="0" max="28" step="1" value="10" />
-        <span id="blur-val">10px</span>
+        <input id="blur-slider" type="range" min="0" max="28" step="1" value="4" />
+        <span id="blur-val">4px</span>
       </label>
       <label class="slider-control" for="opacity-slider">
-        <span>کاڵی بەرگ</span>
-        <input id="opacity-slider" type="range" min="10" max="85" step="5" value="42" />
-        <span id="opacity-val">42%</span>
+        <span>کاڵی باگراوند</span>
+        <input id="opacity-slider" type="range" min="10" max="95" step="5" value="65" />
+        <span id="opacity-val">65%</span>
       </label>
       <button class="tool-btn" id="bg-toggle" type="button">شاردنەوەی بەرگ</button>
       <button class="tool-btn" id="mode-toggle" type="button">دۆخی ڕووناک</button>
@@ -523,7 +566,8 @@
         fontSize: "garan_book_font_rem_v1",
         blur: "garan_book_bg_blur_v1",
         opacity: "garan_book_bg_opacity_v1",
-        bgVisible: "garan_book_bg_visible_v1"
+        bgVisible: "garan_book_bg_visible_v1",
+        prefaceOpacity: "garan_book_preface_opacity_v1"
       };
 
       const pages = [
@@ -637,7 +681,16 @@
 
       let currentIndex = 0;
       let fontSizeRem = 1.15;
+      let prefaceOpacity = 92;
       let isFlipping = false;
+
+      const coverTemplate = document.getElementById("book-cover-template");
+      const bgCoverLayer = document.getElementById("bg-cover-layer");
+      const bgCoverSvg = coverTemplate.cloneNode(true);
+      bgCoverSvg.removeAttribute("id");
+      bgCoverSvg.removeAttribute("style");
+      bgCoverSvg.classList.add("bg-cover-art");
+      bgCoverLayer.appendChild(bgCoverSvg);
 
       const tocContainer = document.getElementById("toc");
       const pageContentEl = document.getElementById("page-content");
@@ -654,7 +707,6 @@
       const opacitySlider = document.getElementById("opacity-slider");
       const opacityVal = document.getElementById("opacity-val");
       const bgToggleBtn = document.getElementById("bg-toggle");
-      const bgCoverLayer = document.getElementById("bg-cover-layer");
       const bookFrame = document.getElementById("book-frame");
       const turnContent = document.getElementById("page-turn-content");
 
@@ -682,12 +734,25 @@
       }
 
       function applyOpacity(percent) {
-        const clamped = Math.min(85, Math.max(10, Number(percent)));
+        const clamped = Math.min(95, Math.max(10, Number(percent)));
         opacitySlider.value = String(clamped);
         opacityVal.textContent = clamped + "%";
         document.documentElement.style.setProperty("--bg-opacity", String(clamped / 100));
         try {
           localStorage.setItem(STORAGE_KEYS.opacity, String(clamped));
+        } catch (e) {}
+      }
+
+      function applyPrefaceOpacity(percent) {
+        const clamped = Math.min(100, Math.max(15, Number(percent)));
+        prefaceOpacity = clamped;
+        document.documentElement.style.setProperty("--preface-cover-opacity", String(clamped / 100));
+        const slider = document.getElementById("preface-opacity-slider");
+        const val = document.getElementById("preface-opacity-val");
+        if (slider) slider.value = String(clamped);
+        if (val) val.textContent = clamped + "%";
+        try {
+          localStorage.setItem(STORAGE_KEYS.prefaceOpacity, String(clamped));
         } catch (e) {}
       }
 
@@ -731,19 +796,58 @@
         for (let j = 0; j < pg.paragraphs.length; j++) {
           html += "<p>" + pg.paragraphs[j] + "</p>";
         }
-        if (pg.isPreface && pg.author) {
-          html += '<p class="author-line">' + pg.author + "</p>";
+
+        if (pg.isPreface) {
+          const prefaceSvg = coverTemplate.cloneNode(true);
+          prefaceSvg.removeAttribute("id");
+          prefaceSvg.removeAttribute("style");
+          prefaceSvg.classList.add("preface-cover-svg");
+
+          const card = document.createElement("div");
+          card.className = "preface-cover-card";
+
+          const frame = document.createElement("div");
+          frame.className = "preface-cover-frame";
+          frame.appendChild(prefaceSvg);
+
+          const controls = document.createElement("div");
+          controls.className = "preface-cover-controls";
+          controls.innerHTML =
+            '<label for="preface-opacity-slider">کاڵبوونەوەی وێنە:</label>' +
+            '<input id="preface-opacity-slider" type="range" min="15" max="100" step="5" value="' + prefaceOpacity + '" />' +
+            '<span id="preface-opacity-val">' + prefaceOpacity + '%</span>';
+
+          card.appendChild(frame);
+          card.appendChild(controls);
+
+          pageContentEl.innerHTML = html;
+          pageContentEl.querySelector(".chapter-body").appendChild(card);
+
+          if (pg.author) {
+            const authorP = document.createElement("p");
+            authorP.className = "author-line";
+            authorP.textContent = pg.author;
+            pageContentEl.querySelector(".chapter-body").appendChild(authorP);
+          }
+
+          const pSlider = document.getElementById("preface-opacity-slider");
+          pSlider.oninput = function () {
+            applyPrefaceOpacity(pSlider.value);
+          };
+          applyPrefaceOpacity(prefaceOpacity);
+        } else {
+          if (pg.isRelease) {
+            html +=
+              '<div class="release-box">' +
+                '<p class="release-row"><strong>ڕێکەوتی دەرچوون:</strong> ١٢ی کانوونی یەکەمی ٢٠٢٦ (December 12, 2026)</p>' +
+                '<p class="release-row"><strong>کاتی دەرچوون:</strong> وەرزی زستان — ساتی کۆتاییهاتنی گەڕان و دەستپێکی ڕوونبوونەوە</p>' +
+                '<p class="release-row"><strong>دۆخی بڵاوبوونەوە:</strong> چاپی دیجیتاڵی — بەردەوام لە نوێبوونەوە و قووڵبوونەوەدا</p>' +
+              '</div>';
+          }
+          html += "</div>";
+          pageContentEl.innerHTML = html;
         }
-        if (pg.isRelease) {
-          html +=
-            '<div class="release-box">' +
-              '<p class="release-row"><strong>ڕێکەوتی دەرچوون:</strong> ١٢ی کانوونی یەکەمی ٢٠٢٦ (December 12, 2026)</p>' +
-              '<p class="release-row"><strong>کاتی دەرچوون:</strong> وەرزی زستان — ساتی کۆتاییهاتنی گەڕان و دەستپێکی ڕوونبوونەوە</p>' +
-              '<p class="release-row"><strong>دۆخی بڵاوبوونەوە:</strong> چاپی دیجیتاڵی — بەردەوام لە نوێبوونەوە و قووڵبوونەوەدا</p>' +
-            '</div>';
-        }
-        html += "</div>";
-        pageContentEl.innerHTML = html;
+
         runningTitleEl.textContent = pg.title;
         pageNumEl.textContent = pg.label;
       }
@@ -842,6 +946,11 @@
         const savedOpacity = parseFloat(localStorage.getItem(STORAGE_KEYS.opacity));
         if (!Number.isNaN(savedOpacity)) {
           applyOpacity(savedOpacity);
+        }
+        const savedPrefaceOpacity = parseFloat(localStorage.getItem(STORAGE_KEYS.prefaceOpacity));
+        if (!Number.isNaN(savedPrefaceOpacity)) {
+          prefaceOpacity = Math.min(100, Math.max(15, savedPrefaceOpacity));
+          document.documentElement.style.setProperty("--preface-cover-opacity", String(prefaceOpacity / 100));
         }
         const savedBgVisible = localStorage.getItem(STORAGE_KEYS.bgVisible);
         if (savedBgVisible === "0") {
