@@ -362,6 +362,7 @@
           toc: "بەخێرهاتن",
           label: "بەخێرهاتن",
           title: "سێبەری عەشق",
+          runningTitle: "سێبەری عەشق",
           paragraphs: [
             "سپاس بۆ ئەوەی ئەم کتێبەت هەڵبژارد و بوویتە هاوڕێی ئەم گەشتە هێواش، دوورودرێژ و پڕ مانایە؛ لێرەوە پێکەوە هەنگاو دەنێینە ناو ئەو جیهانەی کە هەستەکان تێیدا ڕووخساری ڕاستەقینەی خۆیان دەردەخەن و هەر لاپەڕەیەک درێژەی لاپەڕەی پێش خۆیەتی."
           ]
@@ -370,6 +371,7 @@
           toc: "پێشەکی",
           label: "پێشەکی",
           title: "سێبەری عەشق",
+          runningTitle: "پێشەکی",
           isPreface: true,
           paragraphs: [
             "ئەم گەشتە لەو ساتەوە دەست پێ دەکات کە مرۆڤ لە نێوان خەیاڵێکی گەرم و واقعیەتێکی سارددا دەوەستێت، و هەوڵ دەدات بزانێت چ هەستێک لە ناخیدا بە ئاگا هاتووە. لەم کتێبەدا، باسی دووڕوویی مرۆڤەکان، ماسکە جۆراوجۆرەکانی ژێر ناوی خۆشەویستی، و عەشقی ڕاستەقینەی پیاو لە ڕێگای گێڕانەوە و دیمەنی زیندووەوە دەهۆنرێنەوە و لاپەڕە بە لاپەڕە یەکتری تەواو دەکەن."
@@ -429,7 +431,8 @@
         pages.push({
           toc: "لاپەڕەی " + pNum,
           label: "لاپەڕەی " + pNum + " لە ١١٤",
-          title: "سێبەری عەشق",
+          title: "",
+          runningTitle: "",
           paragraphs: customOpeningPages[c]
         });
       }
@@ -446,7 +449,8 @@
         pages.push({
           toc: "لاپەڕەی " + n,
           label: "لاپەڕەی " + n + " لە ١١٤",
-          title: "سێبەری عەشق",
+          title: "",
+          runningTitle: "",
           paragraphs: [para1, para2, para3]
         });
       }
@@ -455,6 +459,7 @@
         toc: "سات و کاتی دەرچوون",
         label: "سات و کاتی دەرچوون",
         title: "سێبەری عەشق",
+        runningTitle: "سات و کاتی دەرچوون",
         isRelease: true,
         paragraphs: [
           "دوای تەواوبوونی ئەم گەشتە درێژ و بەردەوامە بە درێژایی لاپەڕەکانی کتێبی <strong>سێبەری عەشق</strong>، ئەم بەشە سات و کاتی بڵاوبوونەوەی پڕۆژەی <strong>GARAN-BOOK</strong> تۆمار دەکات."
@@ -494,7 +499,11 @@
 
       function renderPage(index) {
         var pg = pages[index];
-        var html = '<h2 class="chapter-title">' + pg.title + '</h2><div class="chapter-body">';
+        var html = "";
+        if (pg.title) {
+          html += '<h2 class="chapter-title">' + pg.title + '</h2>';
+        }
+        html += '<div class="chapter-body">';
         for (var j = 0; j < pg.paragraphs.length; j++) {
           html += "<p>" + pg.paragraphs[j] + "</p>";
         }
@@ -511,7 +520,7 @@
         }
         html += "</div>";
         pageContentEl.innerHTML = html;
-        runningTitleEl.textContent = pg.title;
+        runningTitleEl.textContent = pg.runningTitle || "";
         pageNumEl.textContent = pg.label;
       }
 
